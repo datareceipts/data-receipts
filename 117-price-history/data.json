@@ -1,0 +1,232 @@
+{
+ "retrieved": "2026-12-03",
+ "question": "Has AWS compute actually got cheaper over the last decade?",
+ "workload": {
+  "vcpu": 4,
+  "ram_gb": 16,
+  "os": "Linux",
+  "tenancy": "Shared",
+  "region": "us-east-1",
+  "term": "OnDemand",
+  "hours": 730
+ },
+ "generations": [
+  {
+   "type": "m4.xlarge",
+   "launched": 2015,
+   "usd_hr": 0.2,
+   "usd_month": 146.0,
+   "pct_vs_m4": 0.0,
+   "processor": "Intel Xeon E5-2676 v3 (Haswell)"
+  },
+  {
+   "type": "m5.xlarge",
+   "launched": 2017,
+   "usd_hr": 0.192,
+   "usd_month": 140.16,
+   "pct_vs_m4": -4.0,
+   "processor": "Intel Xeon Platinum 8175"
+  },
+  {
+   "type": "m6i.xlarge",
+   "launched": 2021,
+   "usd_hr": 0.192,
+   "usd_month": 140.16,
+   "pct_vs_m4": -4.0,
+   "processor": "Intel Xeon 8375C (Ice Lake)"
+  },
+  {
+   "type": "m7i.xlarge",
+   "launched": 2023,
+   "usd_hr": 0.2016,
+   "usd_month": 147.17,
+   "pct_vs_m4": 0.8,
+   "processor": "Intel Xeon Scalable (Sapphire Rapids)"
+  },
+  {
+   "type": "m8i.xlarge",
+   "launched": 2025,
+   "usd_hr": 0.21168,
+   "usd_month": 154.53,
+   "pct_vs_m4": 5.8,
+   "processor": "Intel Xeon Scalable (Granite Rapids)"
+  }
+ ],
+ "egress_usd_per_gb_history": [
+  {
+   "date": "2018-12-01",
+   "usd": 0.09
+  },
+  {
+   "date": "2019-06-01",
+   "usd": 0.09
+  },
+  {
+   "date": "2019-09-01",
+   "usd": 0.09
+  },
+  {
+   "date": "2020-05-01",
+   "usd": 0.09
+  },
+  {
+   "date": "2020-11-01",
+   "usd": 0.09
+  },
+  {
+   "date": "2021-04-01",
+   "usd": 0.09
+  },
+  {
+   "date": "2021-07-01",
+   "usd": 0.09
+  },
+  {
+   "date": "2021-10-01",
+   "usd": 0.09
+  },
+  {
+   "date": "2021-12-02",
+   "usd": 0.09
+  },
+  {
+   "date": "2022-03-01",
+   "usd": 0.09
+  },
+  {
+   "date": "2022-08-01",
+   "usd": 0.09
+  },
+  {
+   "date": "2022-11-01",
+   "usd": 0.09
+  },
+  {
+   "date": "2023-03-01",
+   "usd": 0.09
+  },
+  {
+   "date": "2023-06-01",
+   "usd": 0.09
+  },
+  {
+   "date": "2024-01-01",
+   "usd": 0.09
+  },
+  {
+   "date": "2024-06-01",
+   "usd": 0.09
+  },
+  {
+   "date": "2024-11-01",
+   "usd": 0.09
+  },
+  {
+   "date": "2025-04-01",
+   "usd": 0.09
+  },
+  {
+   "date": "2025-07-01",
+   "usd": 0.09
+  },
+  {
+   "date": "2026-05-01",
+   "usd": 0.09
+  },
+  {
+   "date": "2026-11-01",
+   "usd": 0.09
+  }
+ ],
+ "m4_usd_hr_history": [
+  {
+   "date": "2018-08-01",
+   "usd": 0.2
+  },
+  {
+   "date": "2019-02-01",
+   "usd": 0.2
+  },
+  {
+   "date": "2019-08-01",
+   "usd": 0.2
+  },
+  {
+   "date": "2020-02-01",
+   "usd": 0.2
+  },
+  {
+   "date": "2020-08-01",
+   "usd": 0.2
+  },
+  {
+   "date": "2021-02-01",
+   "usd": 0.2
+  },
+  {
+   "date": "2021-08-01",
+   "usd": 0.2
+  },
+  {
+   "date": "2022-02-01",
+   "usd": 0.2
+  },
+  {
+   "date": "2022-08-01",
+   "usd": 0.2
+  },
+  {
+   "date": "2023-02-01",
+   "usd": 0.2
+  },
+  {
+   "date": "2023-08-01",
+   "usd": 0.2
+  },
+  {
+   "date": "2024-02-01",
+   "usd": 0.2
+  },
+  {
+   "date": "2024-08-01",
+   "usd": 0.2
+  },
+  {
+   "date": "2025-02-01",
+   "usd": 0.2
+  },
+  {
+   "date": "2025-08-01",
+   "usd": 0.2
+  },
+  {
+   "date": "2026-02-01",
+   "usd": 0.2
+  },
+  {
+   "date": "2026-08-01",
+   "usd": 0.2
+  },
+  {
+   "date": "2026-12-01",
+   "usd": 0.2
+  }
+ ],
+ "headline": {
+  "newest_vs_oldest_pct": 5.8,
+  "newest_vs_cheapest_pct": 10.3,
+  "egress_unchanged_since": "2018-12-01",
+  "egress_usd_per_gb": 0.09
+ },
+ "methodology_notes": [
+  "Same spec throughout: 4 vCPU / 16 GiB, Linux, shared tenancy, on-demand, us-east-1. Verified from the vCPU and Memory columns of the price list, not assumed from the instance name.",
+  "THE COUNTERARGUMENT, stated up front: newer generations are faster per vCPU. Granite Rapids does more work per core than Haswell. Price per vCPU-hour rose; price per unit of WORK very likely fell. This dataset measures the first, not the second, and does not claim otherwise.",
+  "AWS does not cut the price of an existing instance type. m4.xlarge has been $0.20/hr at every published version since 2018. Savings arrive only by migrating, which is work someone has to do.",
+  "History begins 2018 because per-region price files do not exist in earlier versions; the all-region file for those is 8.8 GB.",
+  "Egress is the first paid tier of DataTransfer-Out-Bytes from us-east-1 to the internet. Accelerated (Global Accelerator) meters are excluded -- different product, flat $0.04."
+ ],
+ "sources": {
+  "ec2": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/index.json (125 dated versions)",
+  "datatransfer": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSDataTransfer/index.json (60 dated versions)"
+ }
+}
