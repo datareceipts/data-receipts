@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://datareceipts.github.io/data-receipts/sitemap.xml

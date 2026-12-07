@@ -136,6 +136,95 @@ def svg_line(series, ymax, fmt, width=820, height=300, pad_l=62, pad_b=34, pad_t
     return "".join(out)
 
 
+def bars(items, fmt="${:,.2f}", top=None):
+    """Horizontal bars as inline SVG. Cheapest green, dearest red, rest neutral
+    -- the colours encode rank on a single measure, which is the one job this
+    green/red pair is honest for."""
+    if not items:
+        return ""
+    vals = [v for _, v in items]
+    top = top or max(vals) * 1.12
+    rowh, gap, lab_w, val_w = 28, 9, 150, 96
+    h = len(items) * (rowh + gap)
+    w = 820
+    out = [f'<svg viewBox="0 0 {w} {h}" width="100%" role="img" style="max-width:{w}px">']
+    lo, hi = min(vals), max(vals)
+    for i, (name, v) in enumerate(items):
+        y = i * (rowh + gap)
+        col = ACCENT if v == lo else (WARN if v == hi else "#6C7480")
+        bw = max(2.0, (w - lab_w - val_w - 12) * (v / top))
+        out.append(f'<text x="0" y="{y+19}" fill="#9AA1A9" font-size="14" '
+                   f'font-family="system-ui">{html.escape(str(name))}</text>')
+        out.append(f'<rect x="{lab_w}" y="{y+3}" width="{w-lab_w-val_w-12}" height="{rowh-6}" '
+                   f'rx="3" fill="#12151A"/>')
+        out.append(f'<rect x="{lab_w}" y="{y+3}" width="{bw:.1f}" height="{rowh-6}" '
+                   f'rx="3" fill="{col}"/>')
+        out.append(f'<text x="{w}" y="{y+19}" fill="#E8EAED" font-size="14" '
+                   f'text-anchor="end" font-family="system-ui">{fmt.format(v)}</text>')
+    out.append("</svg>")
+    return "".join(out)
+
+
+def table(headers, rows, left_cols=(0,), wrap_cols=()):
+    # Built with concatenation, not f-strings: this targets the system python
+    # 3.9, where an f-string expression cannot contain a backslash and the
+    # escaped quotes in the inline style attribute are exactly that.
+    LEFT = "text-align:left"
+    # Prose columns must wrap; td carries white-space:nowrap so the numeric
+    # columns stay on one line, and a long terms string was being clipped.
+    WRAP = "white-space:normal;min-width:17em"
+
+    def sty(i):
+        bits = ([LEFT] if i in left_cols else []) + ([WRAP] if i in wrap_cols else [])
+        return (' style="' + ";".join(bits) + '"') if bits else ""
+
+    th = "".join("<th" + sty(i) + ">" + html.escape(h) + "</th>"
+                 for i, h in enumerate(headers))
+    tr = ""
+    for r in rows:
+        tr += "<tr>" + "".join("<td" + sty(i) + ">" + str(c) + "</td>"
+                               for i, c in enumerate(r)) + "</tr>"
+    return ('<div class="scroll"><table><thead><tr>' + th
+            + "</tr></thead><tbody>" + tr + "</tbody></table></div>")
+
+
+def comparison_page(slug, title, h1, lede, desc, updated, items, headers, rows,
+                    body_extra="", notes=(), sources=(), fmt="${:,.2f}",
+                    left_cols=(0,), wrap_cols=()):
+    """One shape for every 'same job, priced across vendors' page."""
+    note_html = ("<h2>Every caveat</h2><ul>"
+                 + "".join(f"<li>{html.escape(n)}</li>" for n in notes)
+                 + "</ul>") if notes else ""
+    src_html = ("<p>Sources: "
+                + " · ".join(f'<a href="{u}">{html.escape(k)}</a>'
+                             if str(u).startswith("http") else html.escape(f"{k}: {u}")
+                             for k, u in sources) + "</p>") if sources else ""
+    body = f"""
+<header>
+<h1>{h1}</h1>
+<p class="lede">{lede}</p>
+</header>
+
+<section>
+<p class="updated">Updated {updated} · list prices, no negotiated discounts</p>
+{bars(items, fmt)}
+{table(headers, rows, left_cols, wrap_cols)}
+{body_extra}
+</section>
+
+<section>
+{note_html}
+{src_html}
+<p>Every figure is produced by a script in
+<a href="https://github.com/datareceipts/data-receipts">the repository</a>.
+See also <a href="../cloud-pricing/">the four-vendor server comparison</a> and
+<a href="../aws-price-history/">eleven years of AWS price history</a>.</p>
+</section>
+"""
+    return page(title, desc, body,
+                f"https://datareceipts.github.io/data-receipts/{slug}/")
+
+
 def price_history_page():
     d = json.load(open(ROOT / "117-price-history/data.json"))
     gens, eg = d["generations"], d["egress_usd_per_gb_history"]
@@ -353,14 +442,185 @@ comparable allowance, so the three are not normalised identically.</div>
         body, "https://datareceipts.github.io/data-receipts/cloud-pricing/")
 
 
+NAMES = {"aws": "AWS", "gcp": "GCP", "azure": "Azure", "digitalocean": "DigitalOcean",
+         "cloudflare_r2": "Cloudflare R2", "backblaze_b2": "Backblaze B2",
+         "hetzner": "Hetzner", "wasabi": "Wasabi", "fly": "Fly.io"}
+
+
+def egress_page():
+    d = json.load(open(ROOT / "103-egress/data.json"))
+    gb = d["workload"]["egress_gb_month"]
+    v = {k: x for k, x in d["values"].items()
+         if isinstance(x, dict) and "monthly_usd_500gb" in x}
+    order = sorted(v, key=lambda k: (v[k]["monthly_usd_500gb"], v[k]["rate_usd_per_gb"]))
+    items = [(NAMES.get(k, k.title()), v[k]["monthly_usd_500gb"]) for k in order]
+    rows = [(NAMES.get(k, k.title()),
+             "${:,.3f}".format(v[k]["rate_usd_per_gb"]).rstrip("0").rstrip("."),
+             ("{:,} GB".format(v[k]["free_allowance_gb"])
+              if v[k].get("free_allowance_gb") else "—"),
+             "<strong>${:,.2f}</strong>".format(v[k]["monthly_usd_500gb"]),
+             '<span style="color:var(--dim)">' + html.escape(v[k].get("note", "")) + "</span>")
+            for k in order]
+    free = [NAMES.get(k, k.title()) for k in order if v[k]["monthly_usd_500gb"] == 0]
+    extra = ("<p><strong>" + str(len(free)) + " of " + str(len(order)) + " vendors charge "
+             "nothing</strong> for " + "{:,}".format(gb) + " GB a month: " + ", ".join(free)
+             + ". AWS charges ${:,.2f} for the same bytes.".format(v["aws"]["monthly_usd_500gb"])
+             + " Egress is not an infrastructure cost that everyone must pass on; it is a "
+             "pricing decision, and most of the market has decided differently.</p>")
+    return comparison_page(
+        "egress-pricing",
+        "Cloud egress pricing compared: $36 at AWS, $0 at five providers",
+        "Cloud egress pricing: what " + "{:,}".format(gb) + " GB a month actually costs",
+        "The same " + "{:,}".format(gb) + " GB of internet egress, priced across "
+        + str(len(order)) + " providers. Five of them charge nothing for it.",
+        "The same " + "{:,}".format(gb) + " GB of monthly egress priced across "
+        + str(len(order)) + " cloud providers: AWS $36.00, Azure $32.00, and $0.00 at "
+        "Cloudflare R2, Wasabi, Hetzner, DigitalOcean and Backblaze B2.",
+        d.get("retrieved", "2026-11-16"), items,
+        ["Provider", "$/GB", "Free allowance", "{:,} GB/mo".format(gb), "Terms"],
+        rows, extra, d.get("methodology_notes", []),
+        [(k, u) for k, u in d.get("sources", {}).items()],
+        left_cols=(0, 4), wrap_cols=(4,))
+
+
+def gpu_page():
+    c = json.load(open(ROOT / "109-gpu-pricing/compare.json"))
+    g = c["groups"][c["headline_group"]]
+    rws = sorted(g["rows"], key=lambda r: r["usd"])
+    hrs = c["hours_per_month"]
+    items = [(r["vendor"], r["usd"]) for r in rws]
+    rows = [(r["vendor"],
+             # neoclouds set label == vendor, which printed the name twice
+             ('<span style="color:var(--dim)">' + html.escape(str(r["label"])) + "</span>"
+              if r.get("label") and r["label"] != r["vendor"] else
+              '<span style="color:var(--dim)">' + str(r.get("n", 1)) + "x " + html.escape(r["gpu"]) + "</span>"),
+             "${:,.2f}".format(r["usd"]),
+             "<strong>${:,.0f}</strong>".format(r["usd"] * hrs),
+             r.get("kind", "").replace("neocloud", "neocloud").title())
+            for r in rws]
+    h = c["headline"]
+    extra = ("<p>The same " + html.escape(c["headline_group"]) + " is <strong>${:,.2f}".format(h["cheapest"])
+             + "</strong> an hour at " + html.escape(h["cheapest_vendor"]) + " and <strong>${:,.2f}".format(h["dearest"])
+             + "</strong> at " + html.escape(h["dearest_vendor"]) + " — <strong>{:.1f}x</strong>".format(h["spread"])
+             + ". Run continuously for a month that is ${:,.0f}".format(h["month_cheap"])
+             + " against ${:,.0f}".format(h["month_dear"])
+             + ", a gap of <strong>${:,.0f} a month on one GPU</strong>.".format(h["month_gap"]) + "</p>")
+    notes = ["Hyperscaler prices are per-GPU: an 8-GPU instance price divided by 8, from the vendor's own price API.",
+             "Neocloud prices are transcribed from public pricing pages with the date read, because those vendors publish no price API without an account.",
+             "On-demand only. No reservations, committed-use or spot pricing.",
+             "Community/spot-style tiers run on third-party hardware with weaker availability guarantees than a hyperscaler instance. The cheapest row is not the same product as the dearest."]
+    return comparison_page(
+        "gpu-cloud-pricing",
+        "H100 cloud pricing compared: $2.69 to $12.29 per GPU-hour",
+        "GPU cloud pricing: the same " + html.escape(c["headline_group"]) + ", hour by hour",
+        "One GPU specification, priced across every vendor that publishes a rate for it.",
+        "The same " + html.escape(c["headline_group"]) + " GPU priced across cloud vendors: "
+        "$2.69/hour at the cheapest and $12.29 at the dearest, a 4.6x spread and "
+        "$7,008 a month on a single GPU.",
+        c["retrieved"], items,
+        ["Vendor", "Instance / tier", "$/GPU-hour", "$/month ({:,}h)".format(hrs), "Type"],
+        rows, extra, notes,
+        [(k, u) for k, u in c.get("sources", {}).items()], left_cols=(0, 1, 4))
+
+
+def storage_page():
+    r = json.load(open(ROOT / "111-storage-tiers/result.json"))
+    spec = json.load(open(ROOT / "111-storage-tiers/spec.json"))
+    hl = r["headline"]
+    order = sorted(hl, key=lambda k: hl[k]["total"])
+    items = [(k, hl[k]["total"]) for k in order]
+    rows = [(k, "${:,.2f}".format(hl[k]["storage"]), "${:,.2f}".format(hl[k]["egress"]),
+             "${:,.2f}".format(hl[k].get("retrieval", 0) + hl[k].get("restore", 0)),
+             "${:,.2f}".format(hl[k].get("requests", 0)),
+             "<strong>${:,.2f}</strong>".format(hl[k]["total"]))
+            for k in order]
+    gb, rg = spec["stored_gb"], r["headline_retrieval_gb"]
+    extra = ("<p>" + html.escape(spec["name"]) + " — {:,} GB stored".format(gb)
+             + ", {:,} GB read back in the month".format(rg)
+             + ". Cheapest is <strong>" + html.escape(order[0]) + " at ${:,.2f}".format(hl[order[0]]["total"])
+             + "</strong>, dearest <strong>" + html.escape(order[-1]) + " at ${:,.2f}".format(hl[order[-1]]["total"])
+             + "</strong>.</p><p>The archive tiers look cheapest per gigabyte stored and stop being "
+             "cheapest as soon as you read the data back. Retrieval and restore fees are the whole "
+             "story, which is why they get their own column here.</p>")
+    notes = ["The access pattern was fixed in the repo before any price was looked up, so the answer was not tuned by choosing a flattering retrieval volume.",
+             "Archive tiers carry minimum storage durations and per-object overheads not modelled at this object size; they look better here than a real archive workload would be.",
+             "Egress-free vendors (R2, B2, Wasabi) have their own constraints — Wasabi bills a 90-day minimum, B2 free egress is capped relative to stored volume."]
+    return comparison_page(
+        "object-storage-pricing",
+        "Object storage pricing: S3 vs R2 vs B2 vs Wasabi, 1 TB compared",
+        "Object storage pricing: the same 1 TB, " + "${:,.2f} to ${:,.2f}".format(hl[order[0]]["total"], hl[order[-1]]["total"]),
+        "One fixed storage job — {:,} GB stored, {:,} GB read back — priced across every tier.".format(gb, rg),
+        "The same 1 TB of object storage with {:,} GB of monthly retrieval, priced across S3, ".format(rg)
+        + "Cloudflare R2, Backblaze B2, Wasabi and Azure Blob tiers. Retrieval fees, not storage, decide the winner.",
+        json.load(open(ROOT / "111-storage-tiers/costs.json")).get("generated", "2026-11-16"), items,
+        ["Tier", "Storage", "Egress", "Retrieval", "Requests", "Total / month"],
+        rows, extra, notes,
+        [(k, u) for k, u in r.get("sources", {}).items()])
+
+
+def monitoring_page():
+    m = json.load(open(ROOT / "112-monitoring-cost/result.json"))
+    spec = json.load(open(ROOT / "112-monitoring-cost/spec.json"))
+    hl = m["headline"]
+    order = sorted(hl, key=lambda k: hl[k]["total"])
+    items = [(k, hl[k]["total"]) for k in order]
+    keys = ["hosts", "apm", "logs", "metrics", "containers", "seats"]
+    rows = [(k,) + tuple("${:,.0f}".format(hl[k].get(x, 0)) for x in keys)
+            + ("<strong>${:,.0f}</strong>".format(hl[k]["total"]),) for k in order]
+    extra = ("<p>" + html.escape(spec["name"]) + " — {} hosts, {} containers, ".format(spec["hosts"], spec["containers"])
+             + "{:,} custom metric series, {} GB of logs a month. ".format(spec["custom_metric_series"], spec["logs_gb_per_month"])
+             + "Cheapest <strong>" + html.escape(order[0]) + " at ${:,.0f}".format(hl[order[0]]["total"])
+             + "</strong>, dearest <strong>" + html.escape(order[-1]) + " at ${:,.0f}".format(hl[order[-1]]["total"])
+             + "</strong> — <strong>{:.1f}x</strong> for the same system.</p>".format(m["spread"]))
+    notes = ["Monitoring vendors publish no price APIs. Every figure is transcribed from the vendor's own public pricing page with the date it was read.",
+             "The workload was written down before any vendor page was opened.",
+             "Annual-commitment pricing where the vendor advertises it, which is the cheaper figure for most vendors; on-demand monthly is higher.",
+             "APM host counts and custom-metric definitions differ between vendors; these are the closest equivalents, not identical units."]
+    return comparison_page(
+        "monitoring-pricing",
+        "Datadog vs Grafana vs New Relic pricing: the same system compared",
+        "Monitoring pricing: the same small system, " + "${:,.0f} to ${:,.0f}".format(hl[order[0]]["total"], hl[order[-1]]["total"]),
+        "One fixed monitoring workload — {} hosts, {} containers, {} GB of logs — priced at each vendor.".format(spec["hosts"], spec["containers"], spec["logs_gb_per_month"]),
+        "The same production system monitored by Datadog, Grafana Cloud and New Relic: "
+        "a {:.1f}x spread for identical hosts, containers, logs and metrics.".format(m["spread"]),
+        json.load(open(ROOT / "112-monitoring-cost/vendors.json"))["read_on"], items,
+        ["Vendor", "Hosts", "APM", "Logs", "Metrics", "Containers", "Seats", "Total / month"],
+        rows, extra, notes,
+        [(k, u) for k, u in m.get("sources", {}).items()], fmt="${:,.0f}")
+
+
+PAGES = ("aws-price-history", "cloud-pricing", "egress-pricing",
+         "gpu-cloud-pricing", "object-storage-pricing", "monitoring-pricing")
+BASE_URL = "https://datareceipts.github.io/data-receipts/"
+
+
+def sitemap():
+    today = datetime.date.today().isoformat()
+    urls = "".join(
+        "<url><loc>" + BASE_URL + (p + "/" if p else "") + "</loc>"
+        "<lastmod>" + today + "</lastmod></url>\n"
+        for p in ("",) + PAGES)
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + urls + "</urlset>\n")
+
+
 def main():
     for name, fn in (("aws-price-history", price_history_page),
-                     ("cloud-pricing", compare_page)):
+                     ("cloud-pricing", compare_page),
+                     ("egress-pricing", egress_page),
+                     ("gpu-cloud-pricing", gpu_page),
+                     ("object-storage-pricing", storage_page),
+                     ("monitoring-pricing", monitoring_page)):
         out = DOCS / name
         out.mkdir(parents=True, exist_ok=True)
         (out / "index.html").write_text(fn())
         print(f"  wrote docs/{name}/index.html "
               f"({len((out/'index.html').read_text()):,} bytes)")
+    (DOCS / "sitemap.xml").write_text(sitemap())
+    (DOCS / "robots.txt").write_text(
+        "User-agent: *\nAllow: /\nSitemap: " + BASE_URL + "sitemap.xml\n")
+    print("  wrote docs/sitemap.xml and docs/robots.txt")
 
 
 if __name__ == "__main__":
