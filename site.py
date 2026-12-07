@@ -136,6 +136,19 @@ def svg_line(series, ymax, fmt, width=820, height=300, pad_l=62, pad_b=34, pad_t
     return "".join(out)
 
 
+def retrieved(d, *keys, src=""):
+    """The date a dataset was collected. No default: a page that prints a date
+    it does not have is making a factual claim this site cannot support, and a
+    .get(key, "2026-11-16") fallback is how a fabricated date reached the live
+    egress page once already."""
+    for k in keys:
+        v = d.get(k)
+        if v:
+            return str(v)[:10]
+    raise SystemExit("no collection date in " + (src or repr(list(d)[:6]))
+                     + " -- add one to the data file; do not invent it")
+
+
 LINKS = json.load(open(ROOT / "links.json"))["vendors"]
 
 
@@ -517,7 +530,7 @@ def egress_page():
         "The same " + "{:,}".format(gb) + " GB of monthly egress priced across "
         + str(len(order)) + " cloud providers: AWS $36.00, Azure $32.00, and $0.00 at "
         "Cloudflare R2, Wasabi, Hetzner, DigitalOcean and Backblaze B2.",
-        d.get("retrieved", "2026-11-16"), items,
+        retrieved(d, "retrieved", src="103-egress/data.json"), items,
         ["Provider", "$/GB", "Free allowance", "{:,} GB/mo".format(gb), "Terms"],
         rows, extra, d.get("methodology_notes", []),
         [(k, u) for k, u in d.get("sources", {}).items()],
@@ -593,7 +606,8 @@ def storage_page():
         "One fixed storage job — {:,} GB stored, {:,} GB read back — priced across every tier.".format(gb, rg),
         "The same 1 TB of object storage with {:,} GB of monthly retrieval, priced across S3, ".format(rg)
         + "Cloudflare R2, Backblaze B2, Wasabi and Azure Blob tiers. Retrieval fees, not storage, decide the winner.",
-        json.load(open(ROOT / "111-storage-tiers/costs.json")).get("generated", "2026-11-16"), items,
+        retrieved(json.load(open(ROOT / "111-storage-tiers/costs.json")),
+                  "generated", "retrieved", src="111-storage-tiers/costs.json"), items,
         ["Tier", "Storage", "Egress", "Retrieval", "Requests", "Total / month"],
         rows, extra, notes,
         [(k, u) for k, u in r.get("sources", {}).items()])
