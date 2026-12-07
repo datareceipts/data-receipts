@@ -775,6 +775,12 @@ def main():
         (out / "index.html").write_text(fn())
         print(f"  wrote docs/{name}/index.html "
               f"({len((out/'index.html').read_text()):,} bytes)")
+    # Search Console's verification file lives in docs/ and must survive every
+    # regeneration -- removing it un-verifies the property.
+    keep = DOCS / "google6becb4784ef50ca8.html"
+    if not keep.exists():
+        raise SystemExit("missing " + str(keep) + " -- Search Console verification "
+                         "file was deleted; restore it before publishing")
     (DOCS / "sitemap.xml").write_text(sitemap())
     (DOCS / "robots.txt").write_text(
         "User-agent: *\nAllow: /\nSitemap: " + BASE_URL + "sitemap.xml\n")
