@@ -14,6 +14,11 @@
 # published run, stops the refresh. Stale beats wrong.
 set -uo pipefail
 cd "$(dirname "$0")"
+# --dry-run exercises the whole chain but never commits or pushes. An
+# unattended job that has never been run once is a job that fails on its first
+# real firing, in the background, with nobody reading the log.
+DRY=0
+[ "${1:-}" = "--dry-run" ] && DRY=1
 MAX_MOVE=0.35
 LOG="$HOME/youtube-os/logs/refresh-$(date +%Y%m).log"
 mkdir -p "$(dirname "$LOG")"
@@ -28,17 +33,17 @@ echo "-- collectors"
 python3 cloudprice.py --all --out /tmp/new-cloudprice.json || { echo "FAIL: cloudprice"; exit 1; }
 python3 gcpprice.py --json /tmp/new-gcp.json >/dev/null || { echo "FAIL: gcpprice"; exit 1; }
 
+echo "-- assemble"
+python3 assemble.py --azure /tmp/new-cloudprice.json --gcp /tmp/new-gcp.json \
+  --out /tmp/assembled.json || { echo "FAIL: assemble"; exit 1; }
+
 echo "-- sanity check"
 python3 - "$MAX_MOVE" <<'PY' || { echo "ABORT: refusing to publish; previous numbers left in place"; exit 1; }
 import json, sys
 maxmove = float(sys.argv[1])
 prev = json.load(open("/tmp/prev-4vendor.json"))["values"]
 
-new = {}
-d = json.load(open("/tmp/new-cloudprice.json"))
-new.update(d.get("values", d))
-g = json.load(open("/tmp/new-gcp.json"))
-new["gcp"] = g
+new = json.load(open("/tmp/assembled.json"))["values"]
 
 FIELDS = ("total_usd", "compute_usd", "egress_usd")
 bad = []
@@ -79,6 +84,8 @@ if bad:
 print(f"  ok -- {len(new)} vendors, {len(FIELDS)*len(new)} values within guard")
 PY
 
+cp /tmp/assembled.json 102-cloud-pricing/data-4vendor.json
+
 echo "-- staleness of hand-read datasets"
 python3 - <<'PY'
 import datetime, json, pathlib
@@ -111,6 +118,13 @@ PY
 
 echo "-- regenerate"
 python3 site.py || { echo "FAIL: site.py"; exit 1; }
+
+if [ "$DRY" = "1" ]; then
+  echo "-- dry run: would publish the following, but will not"
+  git status --porcelain | sed 's/^/     /'
+  git checkout -- docs 102-cloud-pricing/data-4vendor.json 2>/dev/null
+  echo "-- dry run complete"; exit 0
+fi
 
 if [ -z "$(git status --porcelain)" ]; then
   echo "-- no change; nothing to publish"; exit 0

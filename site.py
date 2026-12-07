@@ -436,6 +436,17 @@ def compare_page():
             f'${t:,.2f}</div></div>')
 
     notes = "".join(f"<li>{html.escape(n)}</li>" for n in d["methodology_notes"])
+    # The file's date is the date of the most recent READ, but a refresh only
+    # re-reads the vendors that have an API. Printing that date alone would
+    # imply all four were checked today -- the same overclaim as a fabricated
+    # date, one step subtler.
+    cf = d.get("carried_forward") or []
+    carried = ("" if not cf else
+               ' <span style="color:var(--dim)">(' + ", ".join(
+                   NAMES.get(c, c.upper()) for c in cf)
+               + " carried forward from " + html.escape(
+                   str(d["values"][cf[0]].get("carried_from", "an earlier read")))
+               + "; no pricing API)</span>")
 
     body = f"""
 <header>
@@ -446,7 +457,7 @@ vendor's own API on the same day.</p>
 </header>
 
 <section>
-<p class="updated">Updated {d["retrieved"]} · list prices, on-demand, no
+<p class="updated">Updated {d["retrieved"]}{carried} · list prices, on-demand, no
 commitments or discounts applied</p>
 {''.join(bars)}
 <div class="scroll"><table>
