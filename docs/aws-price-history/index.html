@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWS EC2 price history 2015-2026: the newest server costs more</title>
+<meta name="description" content="Eleven years of AWS&#x27;s published price list at a fixed 4 vCPU / 16 GiB spec. m8i.xlarge costs 5.8% more than m4.xlarge did in 2015, and egress has been $0.09/GB since 2018. Full data and collector.">
+<link rel="canonical" href="https://datareceipts.github.io/data-receipts/aws-price-history/">
+<meta property="og:title" content="AWS EC2 price history 2015-2026: the newest server costs more">
+<meta property="og:description" content="Eleven years of AWS&#x27;s published price list at a fixed 4 vCPU / 16 GiB spec. m8i.xlarge costs 5.8% more than m4.xlarge did in 2015, and egress has been $0.09/GB since 2018. Full data and collector.">
+<meta property="og:type" content="article">
+<style>
+:root{--bg:#0B0D10;--fg:#E8EAED;--dim:#9AA1A9;--accent:#00E5A0;--warn:#FF4D4D;
+      --rule:#20242A;--card:#12151A;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+ font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ -webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header{padding-block:56px 32px;border-bottom:1px solid var(--rule)}
+.mark{font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+ color:var(--accent);margin:0 0 18px}
+.mark a{color:inherit;border:0}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin:0 0 18px;letter-spacing:-.02em}
+.lede{font-size:19px;color:var(--dim);margin:0;max-width:40em}
+section{padding-block:42px;border-bottom:1px solid var(--rule)}
+section:last-of-type{border-bottom:0}
+h2{font-size:22px;margin:0 0 16px;letter-spacing:-.01em}
+h3{font-size:16px;margin:28px 0 10px}
+p{margin:0 0 16px;max-width:42em}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent}
+a:hover{border-bottom-color:var(--accent)}
+table{border-collapse:collapse;width:100%;margin:0 0 18px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:9px 12px;border-bottom:1px solid var(--rule);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:600}
+tr:last-child td{border-bottom:0}
+td.up{color:var(--warn)} td.down{color:var(--accent)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+figure{margin:0 0 22px}
+figcaption{font-size:13px;color:var(--dim);margin-top:8px}
+.note{background:var(--card);border-left:3px solid var(--accent);padding:14px 18px;
+ margin:0 0 18px;font-size:15px}
+.note strong{color:var(--fg)}
+.caveat{border-left-color:var(--warn)}
+ul{margin:0 0 16px;padding-left:20px;max-width:42em}
+li{margin-bottom:8px}
+footer{padding-block:36px 64px;color:var(--dim);font-size:14px}
+code{font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--card);
+ padding:2px 6px;border-radius:3px}
+.updated{font-size:13px;color:var(--dim);margin:0 0 28px}
+@media (max-width:560px){th,td{padding:8px 8px;font-size:14px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "AWS EC2 and data-transfer price history, 2015-2026", "description": "Published AWS price-list versions assembled into a time series: EC2 on-demand rates by instance generation at a fixed 4 vCPU / 16 GiB spec, and internet egress per GB.", "creator": {"@type": "Organization", "name": "Data Receipts"}, "license": "https://opendatacommons.org/licenses/by/1-0/", "isAccessibleForFree": true, "dateModified": "2026-12-03", "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://github.com/datareceipts/data-receipts/blob/main/117-price-history/data.json"}]}</script>
+</head>
+<body>
+<div class="wrap">
+<p class="mark"><a href="/data-receipts/">Data Receipts</a></p>
+
+<header>
+<h1>AWS price history: the newest server costs more than the 2015 one</h1>
+<p class="lede">Eleven years of Amazon's own published price list, at a fixed
+spec. Compute did not get cheaper, and egress has not moved at all.</p>
+</header>
+
+<section>
+<p class="updated">Updated 2026-12-03 · 125 dated versions
+of the EC2 list, 60 dated versions of the
+data-transfer list</p>
+
+<h2>Same spec, every generation</h2>
+<p>4 vCPU, 16 GiB, Linux, shared tenancy, on-demand, us-east-1. The specification
+is verified from the vCPU and Memory columns of the price list rather than
+assumed from the instance name — all five rows below are the identical machine
+size.</p>
+<figure><svg viewBox="0 0 820 300" width="100%" role="img" style="max-width:820px"><line x1="62" y1="266.0" x2="806" y2="266.0" stroke="#20242A" stroke-width="1"/><text x="52" y="270.0" fill="#9AA1A9" font-size="12" text-anchor="end" font-family="system-ui">$0</text><line x1="62" y1="203.0" x2="806" y2="203.0" stroke="#20242A" stroke-width="1"/><text x="52" y="207.0" fill="#9AA1A9" font-size="12" text-anchor="end" font-family="system-ui">$50</text><line x1="62" y1="140.0" x2="806" y2="140.0" stroke="#20242A" stroke-width="1"/><text x="52" y="144.0" fill="#9AA1A9" font-size="12" text-anchor="end" font-family="system-ui">$100</text><line x1="62" y1="77.0" x2="806" y2="77.0" stroke="#20242A" stroke-width="1"/><text x="52" y="81.0" fill="#9AA1A9" font-size="12" text-anchor="end" font-family="system-ui">$150</text><line x1="62" y1="14.0" x2="806" y2="14.0" stroke="#20242A" stroke-width="1"/><text x="52" y="18.0" fill="#9AA1A9" font-size="12" text-anchor="end" font-family="system-ui">$200</text><polyline points="62.0,82.0 210.8,89.4 508.4,89.4 657.2,80.6 806.0,71.3" fill="none" stroke="#FF4D4D" stroke-width="2.5" stroke-linejoin="round"/><circle cx="806.0" cy="71.3" r="4" fill="#FF4D4D"/><text x="62.0" y="290" fill="#9AA1A9" font-size="12" text-anchor="middle" font-family="system-ui">2015</text><text x="210.8" y="290" fill="#9AA1A9" font-size="12" text-anchor="middle" font-family="system-ui">2017</text><text x="508.4" y="290" fill="#9AA1A9" font-size="12" text-anchor="middle" font-family="system-ui">2021</text><text x="657.2" y="290" fill="#9AA1A9" font-size="12" text-anchor="middle" font-family="system-ui">2023</text><text x="806.0" y="290" fill="#9AA1A9" font-size="12" text-anchor="middle" font-family="system-ui">2025</text></svg>
+<figcaption>Monthly on-demand cost by generation launch year. Zero baseline.</figcaption></figure>
+<div class="scroll"><table>
+<thead><tr><th>Instance</th><th>Launched</th><th>$/hour</th><th>$/month</th>
+<th>vs m4</th><th style="text-align:left">Processor</th></tr></thead>
+<tbody><tr><td>m4.xlarge</td><td>2015</td><td>$0.2000</td><td>$146.00</td><td class="">+0.0%</td><td style="text-align:left;color:var(--dim)">Intel Xeon E5-2676 v3 (Haswell)</td></tr><tr><td>m5.xlarge</td><td>2017</td><td>$0.1920</td><td>$140.16</td><td class="down">-4.0%</td><td style="text-align:left;color:var(--dim)">Intel Xeon Platinum 8175</td></tr><tr><td>m6i.xlarge</td><td>2021</td><td>$0.1920</td><td>$140.16</td><td class="down">-4.0%</td><td style="text-align:left;color:var(--dim)">Intel Xeon 8375C (Ice Lake)</td></tr><tr><td>m7i.xlarge</td><td>2023</td><td>$0.2016</td><td>$147.17</td><td class="up">+0.8%</td><td style="text-align:left;color:var(--dim)">Intel Xeon Scalable (Sapphire Rapids)</td></tr><tr><td>m8i.xlarge</td><td>2025</td><td>$0.2117</td><td>$154.53</td><td class="up">+5.8%</td><td style="text-align:left;color:var(--dim)">Intel Xeon Scalable (Granite Rapids)</td></tr></tbody></table></div>
+<p>The newest general-purpose instance costs <strong>+5.8%</strong>
+more than the one from 2015, and <strong>+10.3%</strong>
+more than the cheapest rung.</p>
+
+<div class="note caveat"><strong>The counterargument, which is a good one.</strong>
+Newer silicon does more work per core — Granite Rapids beats Haswell
+comfortably. This measures price per vCPU-hour, not price per unit of work, and
+the second number almost certainly did fall. What the table shows is that the
+sticker price of “a 4 vCPU / 16 GiB box” does not drift downward over time,
+which is what a lot of capacity planning quietly assumes.</div>
+</section>
+
+<section>
+<h2>AWS does not cut the price of a server you already rent</h2>
+<p>m4.xlarge has cost exactly $0.20/hour at every published
+version checked. Amazon does not reduce the price of an instance type that
+already exists; it launches a new generation at a new price and leaves yours
+alone. A price cut only reaches you if you perform a migration.</p>
+<figure><svg viewBox="0 0 820 300" width="100%" role="img" style="max-width:820px"><line x1="62" y1="266.0" x2="806" y2="266.0" stroke="#20242A" stroke-width="1"/><text x="52" y="270.0" fill="#9AA1A9" font-size="12" text-anchor="end" font-family="system-ui">$0</text><line x1="62" y1="203.0" x2="806" y2="203.0" stroke="#20242A" stroke-width="1"/><text x="52" y="207.0" fill="#9AA1A9" font-size="12" text-anchor="end" font-family="system-ui">$50</text><line x1="62" y1="140.0" x2="806" y2="140.0" stroke="#20242A" stroke-width="1"/><text x="52" y="144.0" fill="#9AA1A9" font-size="12" text-anchor="end" font-family="system-ui">$100</text><line x1="62" y1="77.0" x2="806" y2="77.0" stroke="#20242A" stroke-width="1"/><text x="52" y="81.0" fill="#9AA1A9" font-size="12" text-anchor="end" font-family="system-ui">$150</text><line x1="62" y1="14.0" x2="806" y2="14.0" stroke="#20242A" stroke-width="1"/><text x="52" y="18.0" fill="#9AA1A9" font-size="12" text-anchor="end" font-family="system-ui">$200</text><polyline points="62.0,82.0 106.6,82.0 151.3,82.0 195.9,82.0 240.6,82.0 285.2,82.0 329.8,82.0 374.5,82.0 419.1,82.0 463.8,82.0 508.4,82.0 553.0,82.0 597.7,82.0 642.3,82.0 687.0,82.0 731.6,82.0 776.2,82.0 806.0,82.0" fill="none" stroke="#00E5A0" stroke-width="2.5" stroke-linejoin="round"/><circle cx="806.0" cy="82.0" r="4" fill="#00E5A0"/><text x="62.0" y="290" fill="#9AA1A9" font-size="12" text-anchor="middle" font-family="system-ui">2018</text><text x="240.6" y="290" fill="#9AA1A9" font-size="12" text-anchor="middle" font-family="system-ui">2020</text><text x="419.1" y="290" fill="#9AA1A9" font-size="12" text-anchor="middle" font-family="system-ui">2022</text><text x="642.3" y="290" fill="#9AA1A9" font-size="12" text-anchor="middle" font-family="system-ui">2025</text><text x="806.0" y="290" fill="#9AA1A9" font-size="12" text-anchor="middle" font-family="system-ui">2026</text></svg>
+<figcaption>m4.xlarge, 18 published versions. No change at any of them.</figcaption></figure>
+</section>
+
+<section>
+<h2>Egress has been $0.09/GB since 2018</h2>
+<p>The first paid tier of internet data transfer out of us-east-1, at every one
+of the 21 published versions below. Not one cent of movement in
+8 years, while the hardware
+underneath went through four generations.</p>
+<figure><svg viewBox="0 0 820 300" width="100%" role="img" style="max-width:820px"><line x1="62" y1="266.0" x2="806" y2="266.0" stroke="#20242A" stroke-width="1"/><text x="52" y="270.0" fill="#9AA1A9" font-size="12" text-anchor="end" font-family="system-ui">$0.00</text><line x1="62" y1="203.0" x2="806" y2="203.0" stroke="#20242A" stroke-width="1"/><text x="52" y="207.0" fill="#9AA1A9" font-size="12" text-anchor="end" font-family="system-ui">$0.03</text><line x1="62" y1="140.0" x2="806" y2="140.0" stroke="#20242A" stroke-width="1"/><text x="52" y="144.0" fill="#9AA1A9" font-size="12" text-anchor="end" font-family="system-ui">$0.06</text><line x1="62" y1="77.0" x2="806" y2="77.0" stroke="#20242A" stroke-width="1"/><text x="52" y="81.0" fill="#9AA1A9" font-size="12" text-anchor="end" font-family="system-ui">$0.09</text><line x1="62" y1="14.0" x2="806" y2="14.0" stroke="#20242A" stroke-width="1"/><text x="52" y="18.0" fill="#9AA1A9" font-size="12" text-anchor="end" font-family="system-ui">$0.12</text><polyline points="62.0,77.0 109.0,77.0 132.5,77.0 195.1,77.0 242.1,77.0 281.3,77.0 304.8,77.0 328.3,77.0 344.2,77.0 367.4,77.0 406.6,77.0 430.1,77.0 461.4,77.0 484.9,77.0 539.7,77.0 578.9,77.0 618.0,77.0 657.2,77.0 680.7,77.0 759.0,77.0 806.0,77.0" fill="none" stroke="#00E5A0" stroke-width="2.5" stroke-linejoin="round"/><circle cx="806.0" cy="77.0" r="4" fill="#00E5A0"/><text x="62.0" y="290" fill="#9AA1A9" font-size="12" text-anchor="middle" font-family="system-ui">2018</text><text x="242.1" y="290" fill="#9AA1A9" font-size="12" text-anchor="middle" font-family="system-ui">2020</text><text x="430.1" y="290" fill="#9AA1A9" font-size="12" text-anchor="middle" font-family="system-ui">2022</text><text x="618.0" y="290" fill="#9AA1A9" font-size="12" text-anchor="middle" font-family="system-ui">2024</text><text x="806.0" y="290" fill="#9AA1A9" font-size="12" text-anchor="middle" font-family="system-ui">2026</text></svg>
+<figcaption>AWS internet egress, first paid tier, us-east-1.</figcaption></figure>
+<details><summary style="cursor:pointer;color:var(--dim);margin-bottom:14px">
+Every reading</summary>
+<div class="scroll"><table><thead><tr><th>Price-list date</th><th>$/GB</th></tr></thead>
+<tbody><tr><td>2018-12-01</td><td>$0.09</td></tr><tr><td>2019-06-01</td><td>$0.09</td></tr><tr><td>2019-09-01</td><td>$0.09</td></tr><tr><td>2020-05-01</td><td>$0.09</td></tr><tr><td>2020-11-01</td><td>$0.09</td></tr><tr><td>2021-04-01</td><td>$0.09</td></tr><tr><td>2021-07-01</td><td>$0.09</td></tr><tr><td>2021-10-01</td><td>$0.09</td></tr><tr><td>2021-12-02</td><td>$0.09</td></tr><tr><td>2022-03-01</td><td>$0.09</td></tr><tr><td>2022-08-01</td><td>$0.09</td></tr><tr><td>2022-11-01</td><td>$0.09</td></tr><tr><td>2023-03-01</td><td>$0.09</td></tr><tr><td>2023-06-01</td><td>$0.09</td></tr><tr><td>2024-01-01</td><td>$0.09</td></tr><tr><td>2024-06-01</td><td>$0.09</td></tr><tr><td>2024-11-01</td><td>$0.09</td></tr><tr><td>2025-04-01</td><td>$0.09</td></tr><tr><td>2025-07-01</td><td>$0.09</td></tr><tr><td>2026-05-01</td><td>$0.09</td></tr><tr><td>2026-11-01</td><td>$0.09</td></tr></tbody></table></div></details>
+<p>Accelerated (Global Accelerator) meters are excluded — a different product at
+a flat $0.04, and including them would show a price cut that did not happen.</p>
+</section>
+
+<section>
+<h2>Method</h2>
+<ul>
+<li>AWS publishes dated snapshots of its price lists: 125 versions of the EC2
+list back to December 2015, 60 of the data-transfer list.</li>
+<li>One region's EC2 file is 290 MB and the all-region file is 8.8 GB, so each
+version is streamed and filtered in flight rather than stored.</li>
+<li>Rows are parsed as CSV, not grepped. A grep for <code>OnDemand</code> on
+this file returns Reserved rows — that mistake produced a wrong first pass.</li>
+<li>Both extractors are validated against independently known values before
+anything is charted: m6i.xlarge reproduces $0.192/hr, egress reproduces $0.09/GB.</li>
+<li>History starts in 2018 because per-region files do not exist in earlier
+versions.</li>
+</ul>
+<p>Collector: <a href="https://github.com/datareceipts/data-receipts/blob/main/pricehistory.py">pricehistory.py</a>
+ · Data: <a href="https://github.com/datareceipts/data-receipts/blob/main/117-price-history/data.json">data.json</a></p>
+</section>
+
+<footer>
+<p>Every figure is pulled from a vendor's own pricing API by a script in
+<a href="https://github.com/datareceipts/data-receipts">the repository</a>.
+No estimates, no sponsored placements, no affiliate links.</p>
+</footer>
+</div>
+</body>
+</html>

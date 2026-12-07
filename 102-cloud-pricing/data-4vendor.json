@@ -1,0 +1,66 @@
+{
+ "workload": {
+  "vcpu": 4,
+  "ram_gb": 16,
+  "egress_gb_month": 500,
+  "hours": 730,
+  "note": "Linux on-demand. No reservations or committed-use discounts."
+ },
+ "retrieved": "2026-12-03",
+ "values": {
+  "hetzner": {
+   "sku": "CCX23",
+   "region": "eu-central",
+   "compute_usd": 96.77,
+   "egress_usd_per_gb": 0.0,
+   "egress_usd": 0.0,
+   "total_usd": 96.77,
+   "note": "DEDICATED vCPU, EU-only. 500 GB is inside the 20 TB allowance, so marginal egress is genuinely zero."
+  },
+  "azure": {
+   "sku": "Standard_D4s_v5",
+   "region": "eastus",
+   "compute_usd": 140.16,
+   "egress_usd_per_gb": 0.08,
+   "egress_usd": 32.0,
+   "total_usd": 172.16
+  },
+  "aws": {
+   "sku": "m6i.xlarge",
+   "region": "us-east-1",
+   "compute_usd": 140.16,
+   "egress_usd_per_gb": 0.09,
+   "egress_usd": 36.0,
+   "total_usd": 176.16
+  },
+  "gcp": {
+   "sku": "n2-standard-4 equivalent",
+   "region": "us-east1",
+   "compute_usd": 141.79,
+   "egress_usd_per_gb": 0.1198,
+   "egress_usd": 59.88,
+   "total_usd": 201.67,
+   "note": "Summed from separate core and RAM SKUs; Google publishes no single instance price. Sustained-use discounts not applied."
+  }
+ },
+ "methodology_notes": [
+  "AWS/Azure are shared-tenancy; Hetzner CCX23 is DEDICATED vCPU. Hetzner is if anything over-specified here.",
+  "AWS/Azure priced in US regions; Hetzner is EU-only (eu-central). Not a like-for-like locality.",
+  "Hetzner is quoted EUR excl. VAT, converted at the ECB daily reference rate. US buyers pay no EU VAT.",
+  "AWS bulk price list does NOT encode the 100 GB free egress tier; Azure's API does. Both normalised to 100 GB free.",
+  "Azure egress must be filtered to 'Routing Preference: Internet'; the cheapest meter is Inter-AZ at $0.01/GB and is ~9x too low.",
+  "500 GB/mo falls inside Hetzner's 20 TB allowance, so its marginal egress cost is genuinely zero -- not merely cheap.",
+  "GCP does not price whole instances: n2-standard-4 is 4x 'N2 Instance Core' plus 16x 'N2 Instance Ram'. Its total is summed by gcpprice.py, not published by Google as one figure.",
+  "GCP sustained-use discounts are NOT applied. Google grants them automatically for full-month usage, so the GCP total is an upper bound and a steady workload pays less than shown.",
+  "AWS and Azure egress are normalised to 100 GB free; the GCP catalog encodes no comparable allowance, so the three egress figures are not normalised identically.",
+  "GCP egress is selected by named destination (Americas to Americas). The catalog still carries a deprecated 'Americas to APAC' SKU priced at zero; selecting the cheapest rate returns $0.00 and a nonsense total."
+ ],
+ "sources": {
+  "aws_compute": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/current/us-east-1/index.json (2026-10-26)",
+  "aws_egress": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSDataTransfer/current/index.json (2026-10-26)",
+  "azure": "https://prices.azure.com/api/retail/prices (2026-10-26)",
+  "hetzner": "https://www.hetzner.com/cloud/general-purpose/ (2026-10-26)",
+  "eur_usd": "ECB daily reference rate 1.1188 via data-api.ecb.europa.eu (2026-10-26)",
+  "gcp": "https://cloudbilling.googleapis.com/v1/services/6F81-5844-456A/skus (Cloud Billing Catalog API, 2026-12-03)"
+ }
+}
