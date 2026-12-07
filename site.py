@@ -136,7 +136,7 @@ def svg_line(series, ymax, fmt, width=820, height=300, pad_l=62, pad_b=34, pad_t
     return "".join(out)
 
 
-def bars(items, fmt="${:,.2f}", top=None):
+def bars(items, fmt="${:,.2f}", top=None, mark_max=True):
     """Horizontal bars as inline SVG. Cheapest green, dearest red, rest neutral
     -- the colours encode rank on a single measure, which is the one job this
     green/red pair is honest for."""
@@ -151,7 +151,10 @@ def bars(items, fmt="${:,.2f}", top=None):
     lo, hi = min(vals), max(vals)
     for i, (name, v) in enumerate(items):
         y = i * (rowh + gap)
-        col = ACCENT if v == lo else (WARN if v == hi else "#6C7480")
+        # Red means "dearest". On a truncated list the dearest row is not
+        # shown, so marking the worst VISIBLE row red would assert a rank the
+        # chart does not contain.
+        col = ACCENT if v == lo else (WARN if (mark_max and v == hi) else "#6C7480")
         bw = max(2.0, (w - lab_w - val_w - 12) * (v / top))
         out.append(f'<text x="0" y="{y+19}" fill="#9AA1A9" font-size="14" '
                    f'font-family="system-ui">{html.escape(str(name))}</text>')
@@ -589,8 +592,124 @@ def monitoring_page():
         [(k, u) for k, u in m.get("sources", {}).items()], fmt="${:,.0f}")
 
 
-PAGES = ("aws-price-history", "cloud-pricing", "egress-pricing",
-         "gpu-cloud-pricing", "object-storage-pricing", "monitoring-pricing")
+def llm_page():
+    c = json.load(open(ROOT / "106-llm-pricing/costs.json"))
+    pr = json.load(open(ROOT / "106-llm-pricing/prices.json"))
+    n = c["requests_modelled"]
+    wl = c["workloads"]
+    inv = c["rank_inversions"]
+
+    blocks = []
+    for name, w in wl.items():
+        rows = sorted(w["rows"], key=lambda r: r["cost"])
+        top = rows[:6]
+        a = w["assumptions"]
+        blocks.append(
+            # .title() turns "RAG chat" into "Rag Chat"
+            "<h3>" + html.escape(name[0].upper() + name[1:]) + "</h3>"
+            + '<p style="color:var(--dim);font-size:15px;margin-bottom:14px">'
+            + html.escape(a["about"]) + " · {:,} input / {:,} output tokens".format(
+                a.get("input", 0), a.get("output", 0))
+            + (" · {:.0%} cacheable".format(a["cached_share"]) if a.get("cached_share") else "")
+            + "</p>"
+            + bars([(r["model"], r["cost"]) for r in top], mark_max=len(top) == len(rows))
+            + '<p style="color:var(--dim);font-size:14px">'
+            + ("Six cheapest of {} shown. ".format(len(rows)) if len(top) < len(rows) else "")
+            + "Cheapest " + html.escape(rows[0]["model"]) + " at ${:,.2f}".format(rows[0]["cost"])
+            + "; dearest " + html.escape(rows[-1]["model"]) + " at ${:,.2f}".format(rows[-1]["cost"])
+            + " — {:.0f}x.</p>".format(rows[-1]["cost"] / rows[0]["cost"] if rows[0]["cost"] else 0))
+
+    ex = inv[0]
+    inv_html = (
+        "<p>Across these four workloads there are <strong>" + str(len(inv))
+        + " pairs of models that swap order</strong> depending on which job you "
+        "run. There is no such thing as the cheapest model — only the cheapest "
+        "model for a shape of traffic.</p>"
+        "<p>Take " + html.escape(ex["a"]) + " and " + html.escape(ex["b"])
+        + ". On " + html.escape(ex["workload_1"]) + ", "
+        + html.escape(ex["w1_cheaper"]) + " wins (${:,.2f} against ${:,.2f}). ".format(*ex["w1_costs"])
+        + "On " + html.escape(ex["workload_2"]) + " it reverses and "
+        + html.escape(ex["w2_cheaper"]) + " wins (${:,.2f} against ${:,.2f}). ".format(*ex["w2_costs"])
+        + "Same two models, opposite answer.</p>")
+
+    grp = (c.get("identical_list_price_groups") or [None])[0]
+    grp_html = ""
+    if grp:
+        ms = grp["models"]
+        cr = grp["cache_read"]
+        ac = grp.get("agentic_cost_per_1k", {})
+        grp_html = (
+            "<h2>Identical list prices, different bills</h2>"
+            "<p>" + html.escape(" and ".join(ms)) + " both list at "
+            "${:,.2f} per million input and ${:,.2f} per million output. ".format(
+                grp["list_input"], grp["list_output"])
+            + "They are not the same price. Cached reads are "
+            + " against ".join("${:,.2f}".format(cr[m]) for m in ms if m in cr)
+            + ", and on a cache-heavy agentic workload that is "
+            + " against ".join("${:,.2f}".format(ac[m]) for m in ms if m in ac)
+            + " per 1,000 requests. The headline rate is not the price.</p>")
+
+    models = sorted(pr["models"], key=lambda m: (m["tier"] != "frontier", m["input"]))
+    prow = [(m["name"],
+             '<span style="color:var(--dim)">' + html.escape(m["vendor"]) + "</span>",
+             html.escape(m["tier"]),
+             "${:,.2f}".format(m["input"]), "${:,.2f}".format(m["output"]),
+             "${:,.2f}".format(m["cache_read"]) if m.get("cache_read") is not None else "—")
+            for m in models]
+
+    body = """
+<header>
+<h1>LLM API pricing: the cheapest model depends on the job</h1>
+<p class="lede">Thirteen models priced on four real workloads, """ + "{:,}".format(n) + """
+requests each. """ + str(len(inv)) + """ pairs change places between one job and the next.</p>
+</header>
+
+<section>
+<p class="updated">Updated """ + c["retrieved"] + """ · published list prices, """ + "{:,}".format(n) + """ requests per workload</p>
+""" + inv_html + """
+</section>
+
+<section>
+<h2>Cost per """ + "{:,}".format(n) + """ requests, by workload</h2>
+""" + "".join(blocks) + """
+</section>
+
+<section>
+""" + grp_html + """
+</section>
+
+<section>
+<h2>Published rates, per million tokens</h2>
+""" + table(["Model", "Vendor", "Tier", "Input", "Output", "Cached read"],
+            prow, left_cols=(0, 1, 2)) + """
+<h2>Every caveat</h2>
+<ul>
+<li>List prices only. Volume agreements, committed spend and enterprise rates are not modelled.</li>
+<li>Batch pricing is modelled for Anthropic (50% off) only; OpenAI and Google publish batch rates separately and they are not included here.</li>
+<li>Token counts per workload were fixed before any price was looked up, so the ranking was not tuned by choosing a flattering prompt shape.</li>
+<li>Cache-hit share is an assumption per workload, stated above each chart. It moves the answer more than any vendor's headline rate does.</li>
+<li>Tokenisers differ between vendors, so the same text is not the same token count everywhere. Treat close results as ties.</li>
+</ul>
+<p>Sources: """ + " · ".join(
+        '<a href="' + u + '">' + html.escape(k.title()) + "</a>"
+        for k, u in pr["sources"].items() if str(u).startswith("http")) + """</p>
+<p>Data:
+<a href="https://github.com/datareceipts/data-receipts/tree/main/106-llm-pricing">106-llm-pricing</a>
+· See also <a href="../gpu-cloud-pricing/">GPU cloud pricing</a>.</p>
+</section>
+"""
+    return page(
+        "LLM API pricing compared: the cheapest model depends on the job",
+        "Thirteen LLM APIs priced on four real workloads — agentic coding, RAG "
+        "chat, bulk classification and long-document synthesis. " + str(len(inv))
+        + " model pairs change rank between workloads, so there is no single "
+        "cheapest model.",
+        body, "https://datareceipts.github.io/data-receipts/llm-api-pricing/")
+
+
+PAGES = ("aws-price-history", "cloud-pricing", "llm-api-pricing",
+         "gpu-cloud-pricing", "egress-pricing", "object-storage-pricing",
+         "monitoring-pricing")
 BASE_URL = "https://datareceipts.github.io/data-receipts/"
 
 
@@ -611,7 +730,8 @@ def main():
                      ("egress-pricing", egress_page),
                      ("gpu-cloud-pricing", gpu_page),
                      ("object-storage-pricing", storage_page),
-                     ("monitoring-pricing", monitoring_page)):
+                     ("monitoring-pricing", monitoring_page),
+                     ("llm-api-pricing", llm_page)):
         out = DOCS / name
         out.mkdir(parents=True, exist_ok=True)
         (out / "index.html").write_text(fn())

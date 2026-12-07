@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM API pricing compared: the cheapest model depends on the job</title>
+<meta name="description" content="Thirteen LLM APIs priced on four real workloads — agentic coding, RAG chat, bulk classification and long-document synthesis. 28 model pairs change rank between workloads, so there is no single cheapest model.">
+<link rel="canonical" href="https://datareceipts.github.io/data-receipts/llm-api-pricing/">
+<meta property="og:title" content="LLM API pricing compared: the cheapest model depends on the job">
+<meta property="og:description" content="Thirteen LLM APIs priced on four real workloads — agentic coding, RAG chat, bulk classification and long-document synthesis. 28 model pairs change rank between workloads, so there is no single cheapest model.">
+<meta property="og:type" content="article">
+<style>
+:root{--bg:#0B0D10;--fg:#E8EAED;--dim:#9AA1A9;--accent:#00E5A0;--warn:#FF4D4D;
+      --rule:#20242A;--card:#12151A;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+ font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ -webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header{padding-block:56px 32px;border-bottom:1px solid var(--rule)}
+.mark{font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+ color:var(--accent);margin:0 0 18px}
+.mark a{color:inherit;border:0}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin:0 0 18px;letter-spacing:-.02em}
+.lede{font-size:19px;color:var(--dim);margin:0;max-width:40em}
+section{padding-block:42px;border-bottom:1px solid var(--rule)}
+section:last-of-type{border-bottom:0}
+h2{font-size:22px;margin:0 0 16px;letter-spacing:-.01em}
+h3{font-size:16px;margin:28px 0 10px}
+p{margin:0 0 16px;max-width:42em}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent}
+a:hover{border-bottom-color:var(--accent)}
+table{border-collapse:collapse;width:100%;margin:0 0 18px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:9px 12px;border-bottom:1px solid var(--rule);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:600}
+tr:last-child td{border-bottom:0}
+td.up{color:var(--warn)} td.down{color:var(--accent)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+figure{margin:0 0 22px}
+figcaption{font-size:13px;color:var(--dim);margin-top:8px}
+.note{background:var(--card);border-left:3px solid var(--accent);padding:14px 18px;
+ margin:0 0 18px;font-size:15px}
+.note strong{color:var(--fg)}
+.caveat{border-left-color:var(--warn)}
+ul{margin:0 0 16px;padding-left:20px;max-width:42em}
+li{margin-bottom:8px}
+footer{padding-block:36px 64px;color:var(--dim);font-size:14px}
+code{font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--card);
+ padding:2px 6px;border-radius:3px}
+.updated{font-size:13px;color:var(--dim);margin:0 0 28px}
+@media (max-width:560px){th,td{padding:8px 8px;font-size:14px}}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+<p class="mark"><a href="/data-receipts/">Data Receipts</a></p>
+
+<header>
+<h1>LLM API pricing: the cheapest model depends on the job</h1>
+<p class="lede">Thirteen models priced on four real workloads, 1,000
+requests each. 28 pairs change places between one job and the next.</p>
+</header>
+
+<section>
+<p class="updated">Updated 2026-11-02 · published list prices, 1,000 requests per workload</p>
+<p>Across these four workloads there are <strong>28 pairs of models that swap order</strong> depending on which job you run. There is no such thing as the cheapest model — only the cheapest model for a shape of traffic.</p><p>Take Gemini 3.1 Flash-Lite and Claude Haiku 5.5. On agentic coding loop, Gemini 3.1 Flash-Lite wins ($12.24 against $30.73). On RAG chat it reverses and Claude Haiku 5.5 wins ($3.25 against $1.45). Same two models, opposite answer.</p>
+</section>
+
+<section>
+<h2>Cost per 1,000 requests, by workload</h2>
+<h3>Agentic coding loop</h3><p style="color:var(--dim);font-size:15px;margin-bottom:14px">long system prompt and file context resent every turn · 120,000 input / 4,000 output tokens · 88% cacheable</p><svg viewBox="0 0 820 222" width="100%" role="img" style="max-width:820px"><text x="0" y="19" fill="#9AA1A9" font-size="14" font-family="system-ui">Gemini 2.5 Flash-Lite</text><rect x="150" y="3" width="562" height="22" rx="3" fill="#12151A"/><rect x="150" y="3" width="51.8" height="22" rx="3" fill="#00E5A0"/><text x="820" y="19" fill="#E8EAED" font-size="14" text-anchor="end" font-family="system-ui">$4.10</text><text x="0" y="56" fill="#9AA1A9" font-size="14" font-family="system-ui">gpt-6-luna</text><rect x="150" y="40" width="562" height="22" rx="3" fill="#12151A"/><rect x="150" y="40" width="56.9" height="22" rx="3" fill="#6C7480"/><text x="820" y="56" fill="#E8EAED" font-size="14" text-anchor="end" font-family="system-ui">$4.50</text><text x="0" y="93" fill="#9AA1A9" font-size="14" font-family="system-ui">Gemini 3.1 Flash-Lite</text><rect x="150" y="77" width="562" height="22" rx="3" fill="#12151A"/><rect x="150" y="77" width="154.8" height="22" rx="3" fill="#6C7480"/><text x="820" y="93" fill="#E8EAED" font-size="14" text-anchor="end" font-family="system-ui">$12.24</text><text x="0" y="130" fill="#9AA1A9" font-size="14" font-family="system-ui">Claude Haiku 5.5</text><rect x="150" y="114" width="562" height="22" rx="3" fill="#12151A"/><rect x="150" y="114" width="388.6" height="22" rx="3" fill="#6C7480"/><text x="820" y="130" fill="#E8EAED" font-size="14" text-anchor="end" font-family="system-ui">$30.73</text><text x="0" y="167" fill="#9AA1A9" font-size="14" font-family="system-ui">Gemini 3.8 Flash</text><rect x="150" y="151" width="562" height="22" rx="3" fill="#12151A"/><rect x="150" y="151" width="426.4" height="22" rx="3" fill="#6C7480"/><text x="820" y="167" fill="#E8EAED" font-size="14" text-anchor="end" font-family="system-ui">$33.72</text><text x="0" y="204" fill="#9AA1A9" font-size="14" font-family="system-ui">gpt-6.1-terra</text><rect x="150" y="188" width="562" height="22" rx="3" fill="#12151A"/><rect x="150" y="188" width="501.8" height="22" rx="3" fill="#6C7480"/><text x="820" y="204" fill="#E8EAED" font-size="14" text-anchor="end" font-family="system-ui">$39.68</text></svg><p style="color:var(--dim);font-size:14px">Six cheapest of 13 shown. Cheapest Gemini 2.5 Flash-Lite at $4.10; dearest Claude Fable 5.1 at $535.40 — 131x.</p><h3>RAG chat</h3><p style="color:var(--dim);font-size:15px;margin-bottom:14px">fixed corpus in the prompt, short answers · 40,000 input / 600 output tokens · 85% cacheable</p><svg viewBox="0 0 820 222" width="100%" role="img" style="max-width:820px"><text x="0" y="19" fill="#9AA1A9" font-size="14" font-family="system-ui">Gemini 2.5 Flash-Lite</text><rect x="150" y="3" width="562" height="22" rx="3" fill="#12151A"/><rect x="150" y="3" width="55.3" height="22" rx="3" fill="#00E5A0"/><text x="820" y="19" fill="#E8EAED" font-size="14" text-anchor="end" font-family="system-ui">$1.18</text><text x="0" y="56" fill="#9AA1A9" font-size="14" font-family="system-ui">gpt-6-luna</text><rect x="150" y="40" width="562" height="22" rx="3" fill="#12151A"/><rect x="150" y="40" width="58.2" height="22" rx="3" fill="#6C7480"/><text x="820" y="56" fill="#E8EAED" font-size="14" text-anchor="end" font-family="system-ui">$1.24</text><text x="0" y="93" fill="#9AA1A9" font-size="14" font-family="system-ui">Claude Haiku 5.5</text><rect x="150" y="77" width="562" height="22" rx="3" fill="#12151A"/><rect x="150" y="77" width="68.0" height="22" rx="3" fill="#6C7480"/><text x="820" y="93" fill="#E8EAED" font-size="14" text-anchor="end" font-family="system-ui">$1.45</text><text x="0" y="130" fill="#9AA1A9" font-size="14" font-family="system-ui">Gemini 3.1 Flash-Lite</text><rect x="150" y="114" width="562" height="22" rx="3" fill="#12151A"/><rect x="150" y="114" width="152.4" height="22" rx="3" fill="#6C7480"/><text x="820" y="130" fill="#E8EAED" font-size="14" text-anchor="end" font-family="system-ui">$3.25</text><text x="0" y="167" fill="#9AA1A9" font-size="14" font-family="system-ui">Gemini 3.8 Flash</text><rect x="150" y="151" width="562" height="22" rx="3" fill="#12151A"/><rect x="150" y="151" width="436.1" height="22" rx="3" fill="#6C7480"/><text x="820" y="167" fill="#E8EAED" font-size="14" text-anchor="end" font-family="system-ui">$9.30</text><text x="0" y="204" fill="#9AA1A9" font-size="14" font-family="system-ui">gpt-6.1-terra</text><rect x="150" y="188" width="562" height="22" rx="3" fill="#12151A"/><rect x="150" y="188" width="501.8" height="22" rx="3" fill="#6C7480"/><text x="820" y="204" fill="#E8EAED" font-size="14" text-anchor="end" font-family="system-ui">$10.70</text></svg><p style="color:var(--dim);font-size:14px">Six cheapest of 13 shown. Cheapest Gemini 2.5 Flash-Lite at $1.18; dearest gpt-6-astra at $124.00 — 105x.</p><h3>Bulk classification</h3><p style="color:var(--dim);font-size:15px;margin-bottom:14px">short unique inputs, one-word answers, nothing to cache · 800 input / 40 output tokens</p><svg viewBox="0 0 820 222" width="100%" role="img" style="max-width:820px"><text x="0" y="19" fill="#9AA1A9" font-size="14" font-family="system-ui">Claude Haiku 5.5</text><rect x="150" y="3" width="562" height="22" rx="3" fill="#12151A"/><rect x="150" y="3" width="50.2" height="22" rx="3" fill="#00E5A0"/><text x="820" y="19" fill="#E8EAED" font-size="14" text-anchor="end" font-family="system-ui">$0.10</text><text x="0" y="56" fill="#9AA1A9" font-size="14" font-family="system-ui">gpt-6-luna</text><rect x="150" y="40" width="562" height="22" rx="3" fill="#12151A"/><rect x="150" y="40" width="50.2" height="22" rx="3" fill="#00E5A0"/><text x="820" y="56" fill="#E8EAED" font-size="14" text-anchor="end" font-family="system-ui">$0.10</text><text x="0" y="93" fill="#9AA1A9" font-size="14" font-family="system-ui">Gemini 2.5 Flash-Lite</text><rect x="150" y="77" width="562" height="22" rx="3" fill="#12151A"/><rect x="150" y="77" width="50.2" height="22" rx="3" fill="#00E5A0"/><text x="820" y="93" fill="#E8EAED" font-size="14" text-anchor="end" font-family="system-ui">$0.10</text><text x="0" y="130" fill="#9AA1A9" font-size="14" font-family="system-ui">Gemini 3.1 Flash-Lite</text><rect x="150" y="114" width="562" height="22" rx="3" fill="#12151A"/><rect x="150" y="114" width="130.5" height="22" rx="3" fill="#6C7480"/><text x="820" y="130" fill="#E8EAED" font-size="14" text-anchor="end" font-family="system-ui">$0.26</text><text x="0" y="167" fill="#9AA1A9" font-size="14" font-family="system-ui">Gemini 3.8 Flash</text><rect x="150" y="151" width="562" height="22" rx="3" fill="#12151A"/><rect x="150" y="151" width="376.3" height="22" rx="3" fill="#6C7480"/><text x="820" y="167" fill="#E8EAED" font-size="14" text-anchor="end" font-family="system-ui">$0.75</text><text x="0" y="204" fill="#9AA1A9" font-size="14" font-family="system-ui">gpt-6.1-terra</text><rect x="150" y="188" width="562" height="22" rx="3" fill="#12151A"/><rect x="150" y="188" width="501.8" height="22" rx="3" fill="#6C7480"/><text x="820" y="204" fill="#E8EAED" font-size="14" text-anchor="end" font-family="system-ui">$1.00</text></svg><p style="color:var(--dim);font-size:14px">Six cheapest of 13 shown. Cheapest Claude Haiku 5.5 at $0.10; dearest gpt-6-astra at $10.00 — 100x.</p><h3>Long-document synthesis</h3><p style="color:var(--dim);font-size:15px;margin-bottom:14px">a different large document every time · 180,000 input / 5,000 output tokens</p><svg viewBox="0 0 820 222" width="100%" role="img" style="max-width:820px"><text x="0" y="19" fill="#9AA1A9" font-size="14" font-family="system-ui">Gemini 2.5 Flash-Lite</text><rect x="150" y="3" width="562" height="22" rx="3" fill="#12151A"/><rect x="150" y="3" width="49.0" height="22" rx="3" fill="#00E5A0"/><text x="820" y="19" fill="#E8EAED" font-size="14" text-anchor="end" font-family="system-ui">$20.00</text><text x="0" y="56" fill="#9AA1A9" font-size="14" font-family="system-ui">gpt-6-luna</text><rect x="150" y="40" width="562" height="22" rx="3" fill="#12151A"/><rect x="150" y="40" width="50.2" height="22" rx="3" fill="#6C7480"/><text x="820" y="56" fill="#E8EAED" font-size="14" text-anchor="end" font-family="system-ui">$20.50</text><text x="0" y="93" fill="#9AA1A9" font-size="14" font-family="system-ui">Gemini 3.1 Flash-Lite</text><rect x="150" y="77" width="562" height="22" rx="3" fill="#12151A"/><rect x="150" y="77" width="128.5" height="22" rx="3" fill="#6C7480"/><text x="820" y="93" fill="#E8EAED" font-size="14" text-anchor="end" font-family="system-ui">$52.50</text><text x="0" y="130" fill="#9AA1A9" font-size="14" font-family="system-ui">Claude Haiku 5.5</text><rect x="150" y="114" width="562" height="22" rx="3" fill="#12151A"/><rect x="150" y="114" width="250.9" height="22" rx="3" fill="#6C7480"/><text x="820" y="130" fill="#E8EAED" font-size="14" text-anchor="end" font-family="system-ui">$102.50</text><text x="0" y="167" fill="#9AA1A9" font-size="14" font-family="system-ui">Gemini 3.8 Flash</text><rect x="150" y="151" width="562" height="22" rx="3" fill="#12151A"/><rect x="150" y="151" width="376.3" height="22" rx="3" fill="#6C7480"/><text x="820" y="167" fill="#E8EAED" font-size="14" text-anchor="end" font-family="system-ui">$153.75</text><text x="0" y="204" fill="#9AA1A9" font-size="14" font-family="system-ui">gpt-6.1-terra</text><rect x="150" y="188" width="562" height="22" rx="3" fill="#12151A"/><rect x="150" y="188" width="501.8" height="22" rx="3" fill="#6C7480"/><text x="820" y="204" fill="#E8EAED" font-size="14" text-anchor="end" font-family="system-ui">$205.00</text></svg><p style="color:var(--dim);font-size:14px">Six cheapest of 13 shown. Cheapest Gemini 2.5 Flash-Lite at $20.00; dearest gpt-6-astra at $2,050.00 — 102x.</p>
+</section>
+
+<section>
+<h2>Identical list prices, different bills</h2><p>Claude Fable 5.1 and gpt-6-astra both list at $10.00 per million input and $50.00 per million output. They are not the same price. Cached reads are $0.25 against $1.00, and on a cache-heavy agentic workload that is $535.40 against $449.60 per 1,000 requests. The headline rate is not the price.</p>
+</section>
+
+<section>
+<h2>Published rates, per million tokens</h2>
+<div class="scroll"><table><thead><tr><th style="text-align:left">Model</th><th style="text-align:left">Vendor</th><th style="text-align:left">Tier</th><th>Input</th><th>Output</th><th>Cached read</th></tr></thead><tbody><tr><td style="text-align:left">Claude Fable 5.1</td><td style="text-align:left"><span style="color:var(--dim)">Anthropic</span></td><td style="text-align:left">frontier</td><td>$10.00</td><td>$50.00</td><td>$0.25</td></tr><tr><td style="text-align:left">gpt-6-astra</td><td style="text-align:left"><span style="color:var(--dim)">OpenAI</span></td><td style="text-align:left">frontier</td><td>$10.00</td><td>$50.00</td><td>$1.00</td></tr><tr><td style="text-align:left">Claude Haiku 5.5</td><td style="text-align:left"><span style="color:var(--dim)">Anthropic</span></td><td style="text-align:left">small</td><td>$0.10</td><td>$0.50</td><td>$0.01</td></tr><tr><td style="text-align:left">gpt-6-luna</td><td style="text-align:left"><span style="color:var(--dim)">OpenAI</span></td><td style="text-align:left">small</td><td>$0.10</td><td>$0.50</td><td>$0.01</td></tr><tr><td style="text-align:left">Gemini 2.5 Flash-Lite</td><td style="text-align:left"><span style="color:var(--dim)">Google</span></td><td style="text-align:left">small</td><td>$0.10</td><td>$0.40</td><td>$0.01</td></tr><tr><td style="text-align:left">Gemini 3.1 Flash-Lite</td><td style="text-align:left"><span style="color:var(--dim)">Google</span></td><td style="text-align:left">small</td><td>$0.25</td><td>$1.50</td><td>$0.03</td></tr><tr><td style="text-align:left">Gemini 3.8 Flash</td><td style="text-align:left"><span style="color:var(--dim)">Google</span></td><td style="text-align:left">mid</td><td>$0.75</td><td>$3.75</td><td>$0.07</td></tr><tr><td style="text-align:left">gpt-6.1-terra</td><td style="text-align:left"><span style="color:var(--dim)">OpenAI</span></td><td style="text-align:left">mid</td><td>$1.00</td><td>$5.00</td><td>$0.05</td></tr><tr><td style="text-align:left">Claude Sonnet 5.5</td><td style="text-align:left"><span style="color:var(--dim)">Anthropic</span></td><td style="text-align:left">mid</td><td>$2.00</td><td>$10.00</td><td>$0.10</td></tr><tr><td style="text-align:left">gpt-6.1-sol</td><td style="text-align:left"><span style="color:var(--dim)">OpenAI</span></td><td style="text-align:left">mid</td><td>$2.00</td><td>$10.00</td><td>$0.10</td></tr><tr><td style="text-align:left">Gemini 4 Argon</td><td style="text-align:left"><span style="color:var(--dim)">Google</span></td><td style="text-align:left">mid</td><td>$2.00</td><td>$10.00</td><td>$0.10</td></tr><tr><td style="text-align:left">Claude Opus 5.5</td><td style="text-align:left"><span style="color:var(--dim)">Anthropic</span></td><td style="text-align:left">flagship</td><td>$4.00</td><td>$20.00</td><td>$0.20</td></tr><tr><td style="text-align:left">gpt-5.6-sol</td><td style="text-align:left"><span style="color:var(--dim)">OpenAI</span></td><td style="text-align:left">flagship</td><td>$4.00</td><td>$20.00</td><td>$0.40</td></tr></tbody></table></div>
+<h2>Every caveat</h2>
+<ul>
+<li>List prices only. Volume agreements, committed spend and enterprise rates are not modelled.</li>
+<li>Batch pricing is modelled for Anthropic (50% off) only; OpenAI and Google publish batch rates separately and they are not included here.</li>
+<li>Token counts per workload were fixed before any price was looked up, so the ranking was not tuned by choosing a flattering prompt shape.</li>
+<li>Cache-hit share is an assumption per workload, stated above each chart. It moves the answer more than any vendor's headline rate does.</li>
+<li>Tokenisers differ between vendors, so the same text is not the same token count everywhere. Treat close results as ties.</li>
+</ul>
+<p>Sources: <a href="https://claude.com/pricing">Anthropic</a> · <a href="https://developers.openai.com/api/docs/pricing">Openai</a> · <a href="https://aistudio.google.com/docs/pricing">Google</a></p>
+<p>Data:
+<a href="https://github.com/datareceipts/data-receipts/tree/main/106-llm-pricing">106-llm-pricing</a>
+· See also <a href="../gpu-cloud-pricing/">GPU cloud pricing</a>.</p>
+</section>
+
+<footer>
+<p>Every figure is pulled from a vendor's own pricing API by a script in
+<a href="https://github.com/datareceipts/data-receipts">the repository</a>.
+No estimates, no sponsored placements, no affiliate links.</p>
+</footer>
+</div>
+</body>
+</html>
