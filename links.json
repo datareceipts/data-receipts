@@ -7,21 +7,55 @@
   "If a referral programme would require changing a number, the programme goes, not the number."
  ],
  "vendors": {
-  "AWS":                 {"url": "https://aws.amazon.com/ec2/pricing/"},
-  "Azure":               {"url": "https://azure.microsoft.com/en-us/pricing/"},
-  "GCP":                 {"url": "https://cloud.google.com/compute/all-pricing"},
-  "Google":              {"url": "https://cloud.google.com/compute/all-pricing"},
-  "Hetzner":             {"url": "https://www.hetzner.com/cloud"},
-  "DigitalOcean":        {"url": "https://www.digitalocean.com/pricing"},
-  "Fly.io":              {"url": "https://fly.io/docs/about/pricing/"},
-  "Cloudflare R2":       {"url": "https://developers.cloudflare.com/r2/pricing/"},
-  "Backblaze B2":        {"url": "https://www.backblaze.com/cloud-storage/pricing"},
-  "Wasabi":              {"url": "https://wasabi.com/pricing"},
-  "RunPod (Community)":  {"url": "https://www.runpod.io/pricing", "ref": null},
-  "RunPod (Secure)":     {"url": "https://www.runpod.io/pricing", "ref": null},
-  "Lambda":              {"url": "https://lambdalabs.com/service/gpu-cloud"},
-  "Datadog":             {"url": "https://www.datadoghq.com/pricing/"},
-  "Grafana Cloud":       {"url": "https://grafana.com/pricing/"},
-  "New Relic":           {"url": "https://newrelic.com/pricing"}
+  "AWS": {
+   "url": "https://aws.amazon.com/ec2/pricing/"
+  },
+  "Azure": {
+   "url": "https://azure.microsoft.com/en-us/pricing/"
+  },
+  "GCP": {
+   "url": "https://cloud.google.com/compute/all-pricing"
+  },
+  "Google": {
+   "url": "https://cloud.google.com/compute/all-pricing"
+  },
+  "Hetzner": {
+   "url": "https://www.hetzner.com/cloud"
+  },
+  "DigitalOcean": {
+   "url": "https://www.digitalocean.com/pricing"
+  },
+  "Fly.io": {
+   "url": "https://fly.io/docs/about/pricing/"
+  },
+  "Cloudflare R2": {
+   "url": "https://developers.cloudflare.com/r2/pricing/"
+  },
+  "Backblaze B2": {
+   "url": "https://www.backblaze.com/cloud-storage/pricing"
+  },
+  "Wasabi": {
+   "url": "https://wasabi.com/pricing"
+  },
+  "RunPod (Community)": {
+   "url": "https://www.runpod.io/pricing",
+   "ref": "https://runpod.io?ref=wo1j3zv7"
+  },
+  "RunPod (Secure)": {
+   "url": "https://www.runpod.io/pricing",
+   "ref": "https://runpod.io?ref=wo1j3zv7"
+  },
+  "Lambda": {
+   "url": "https://lambdalabs.com/service/gpu-cloud"
+  },
+  "Datadog": {
+   "url": "https://www.datadoghq.com/pricing/"
+  },
+  "Grafana Cloud": {
+   "url": "https://grafana.com/pricing/"
+  },
+  "New Relic": {
+   "url": "https://newrelic.com/pricing"
+  }
  }
 }
